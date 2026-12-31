@@ -84,6 +84,26 @@ https://raw.githubusercontent.com/weirapp/twitterapi-io-migration/main/scan.py o
 that need another way. Do not change anything else.
 ```
 
+## If you used its MCP server
+
+Weir has a hosted MCP server for Claude, ChatGPT, Codex, Cursor and other AI apps. It reads the same public data: search,
+posts, replies, threads, profiles and followers. It only reads, and you sign in instead of pasting a key.
+
+```bash
+# Claude Code
+claude mcp add --transport http weir https://api.weirapp.io/mcp
+# Codex
+codex mcp add weir --url https://api.weirapp.io/mcp
+```
+
+Other apps take it as a configuration:
+
+```json
+{ "mcpServers": { "weir": { "type": "http", "url": "https://api.weirapp.io/mcp" } } }
+```
+
+All tools, and the steps for each app: [github.com/weirapp/x-twitter-mcp](https://github.com/weirapp/x-twitter-mcp).
+
 ## What is different
 
 - **Page sizes and limits are Weir's.** A follower page holds about 70 accounts, and one bulk lookup takes 100 post ids.
@@ -105,9 +125,6 @@ Until 31 January 2027, people who come from TwitterAPI.io get
 refunded to the original payment method, in batches within 7 to 14 business days.
 
 **Is Weir connected with TwitterAPI.io or X?** No. Weir is independent of both.
-
-**I used its MCP server.** Add `https://api.weirapp.io/mcp` to your AI app instead and sign in:
-[github.com/weirapp/x-twitter-mcp](https://github.com/weirapp/x-twitter-mcp).
 
 **Something answers differently than before?** Open an issue here with the path and the field, without your key, or
 write to support@weirapp.io.
