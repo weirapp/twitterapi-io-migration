@@ -67,7 +67,14 @@ with the old call, the new call and the cost: [weirapp.io/migrate/twitterapi-io]
 
 ## If a coding agent does the work
 
-Paste this into Claude Code, Codex or Cursor:
+Give it [this skill](skills/twitterapi-io-migration/SKILL.md): it lists your calls, changes the address and the key,
+and shows what needs another way.
+
+```bash
+npx skills add weirapp/twitterapi-io-migration
+```
+
+Or paste this into Claude Code, Codex or Cursor:
 
 ```text
 TwitterAPI.io was shut down on 19 December 2026 and answers HTTP 410. In this project, replace the base address
