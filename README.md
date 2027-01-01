@@ -77,6 +77,7 @@ They keep their format too. Change the address and the key, and add your rules o
 - **Speed:** a rule about accounts (`from:NASA OR from:SpaceX`) is live with [Weir Pro](https://weirapp.io/twitter-alerts),
   $29 a month for up to 50 accounts: each new post in about 5 seconds. A rule with keywords is a search that runs every
   15 minutes at the fastest, whatever `interval_seconds` says.
+- **Key:** choose Full access when you make it. A key that only reads can list rules and hear the WebSocket, not add rules.
 - **Webhook receivers:** make the webhook at [weirapp.io/dashboard/webhooks](https://weirapp.io/dashboard/webhooks) with the
   message format TwitterAPI.io. The message is the same. `X-API-Key` holds a value that you choose there, never an API key:
   let your receiver compare it with that value.

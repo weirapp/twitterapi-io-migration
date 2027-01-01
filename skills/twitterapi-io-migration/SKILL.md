@@ -26,7 +26,8 @@ TwitterAPI.io or X. Tell the user this before you change anything, and that othe
    `https://api.twitterapi.io` becomes `https://api.weirapp.io/compat/twitterapi-io`, and `wss://ws.twitterapi.io`
    becomes `wss://api.weirapp.io/compat/twitterapi-io`. Leave paths, parameters and response parsing alone.
 4. **Change the key.** Read it from the environment variable `WEIR_API_KEY` and send it in the same `X-API-Key`
-   header. The user makes one at https://weirapp.io/signup. Never write a key into a file that is committed.
+   header. The user makes one at https://weirapp.io/signup, with Full access if the project adds filter rules or watched
+   accounts. Never write a key into a file that is committed.
 5. **Handle two answers.** HTTP 429: wait the number of seconds in `Retry-After`, then try again. HTTP 402: the
    credits are used up, so stop and say so.
 6. **Drop saved cursors.** They came from another service. Start each list from its first page.
