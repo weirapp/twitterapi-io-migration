@@ -7,7 +7,7 @@ license: MIT
 # Move a project off TwitterAPI.io
 
 TwitterAPI.io answers every call with HTTP 410 (`service_discontinued`) since 19 December 2026. Retries and new
-keys do not help. Weir answers 24 of its read endpoints at the same paths, with the same `X-API-Key` header, the
+keys do not help. Weir answers 31 of its 42 endpoints at the same paths, with the same `X-API-Key` header, the
 same parameters and the same response fields, so most projects need one changed address and a new key.
 
 Weir is a commercial service with a free plan (2,000 credits a month, no card). It is not connected with
@@ -23,8 +23,8 @@ TwitterAPI.io or X. Tell the user this before you change anything, and that othe
 2. **Sort them** with the two lists below. Show the user what will keep working and what will not, and wait for a
    yes if anything important does not.
 3. **Change the address** in one place if the project has one:
-   `https://api.twitterapi.io` becomes `https://api.weirapp.io/compat/twitterapi-io`. Leave paths, parameters and
-   response parsing alone.
+   `https://api.twitterapi.io` becomes `https://api.weirapp.io/compat/twitterapi-io`, and `wss://ws.twitterapi.io`
+   becomes `wss://api.weirapp.io/compat/twitterapi-io`. Leave paths, parameters and response parsing alone.
 4. **Change the key.** Read it from the environment variable `WEIR_API_KEY` and send it in the same `X-API-Key`
    header. The user makes one at https://weirapp.io/signup. Never write a key into a file that is committed.
 5. **Handle two answers.** HTTP 429: wait the number of seconds in `Retry-After`, then try again. HTTP 402: the
@@ -43,13 +43,21 @@ TwitterAPI.io or X. Tell the user this before you change anything, and that othe
 `/twitter/list/tweets`, `/twitter/list/tweets_timeline`, `/twitter/list/members`, `/twitter/spaces/detail`,
 `/oapi/my/info`
 
+Live alerts: `/oapi/tweet_filter/add_rule`, `get_rules`, `update_rule` and `delete_rule`,
+`/oapi/x_user_stream/add_user_to_monitor_tweet`, `get_user_to_monitor_tweet` and `remove_user_to_monitor_tweet`, and the
+WebSocket `/twitter/tweet/websocket`. Three things to tell the user:
+
+- The old rules are gone with TwitterAPI.io. Each one has to be added again.
+- A rule about accounts is live with Weir Pro, $29 a month for up to 50 accounts. Every other rule is a search that runs
+  every 15 minutes at the fastest, whatever `interval_seconds` says.
+- A webhook receiver that compares `X-API-Key` needs a new constant: the value chosen when the webhook is made at
+  https://weirapp.io/dashboard/webhooks with the message format TwitterAPI.io. Weir never sends an API key.
+
 ## Needs another way
 
 - Posting, liking, following, list changes: X's own API. Weir only reads.
 - Trends, communities, followers of a list: no replacement on Weir.
 - `verifiedFollowers`, `check_follow_relationship`: read `followers` or `followings` and filter.
-- `/oapi/x_user_stream/*`: live alerts for up to 50 accounts, https://weirapp.io/twitter-alerts.
-- `/oapi/tweet_filter/*`: saved searches that run every 15 minutes, https://docs.weirapp.io/monitors.
 
 An unsupported path answers HTTP 501 with a pointer. Each endpoint has a page with the old and the new call and its
 cost: https://weirapp.io/migrate/twitterapi-io.

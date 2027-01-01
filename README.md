@@ -3,7 +3,7 @@
 TwitterAPI.io shut down on 19 December 2026. Every call to `api.twitterapi.io` now returns **HTTP 410** with the
 code `service_discontinued`, and a new key or a retry does not help.
 
-[Weir](https://weirapp.io) answers 24 of its read endpoints **at the same paths, with the same `X-API-Key` header,
+[Weir](https://weirapp.io) answers 31 of its 42 endpoints **at the same paths, with the same `X-API-Key` header,
 the same parameter names and the same response format**. For most programs that means one changed address and a
 new key:
 
@@ -30,28 +30,28 @@ python scan.py path/to/your/project
 
 ```text
   ok   /twitter/tweet/advanced_search               bot.py:2
-  NO   /oapi/x_user_stream/add_user_to_monitor_tweet bot.py:4
-       instead: live alerts for up to 50 accounts with Weir Pro: https://weirapp.io/twitter-alerts
+  NO   /twitter/user/verifiedFollowers              bot.py:4
+       instead: read /twitter/user/followers and keep those with isBlueVerified
 
 1 call(s) keep working, 1 need another way.
 ```
 
-| Keeps working (24) | |
+| Keeps working (31) | |
 | --- | --- |
 | Search | `/twitter/tweet/advanced_search`, `/twitter/user/mentions`, `/twitter/user/search` |
 | Posts | `/twitter/tweets`, `/twitter/tweet/replies`, `/twitter/tweet/replies/v2`, `/twitter/tweet/thread_context`, `/twitter/tweet/quotes`, `/twitter/tweet/retweeters`, `/twitter/article` |
 | Accounts | `/twitter/user/info`, `/twitter/user_about`, `/twitter/user/batch_info_by_ids`, `/twitter/user/last_tweets`, `/twitter/user/tweet_timeline`, `/twitter/user/subscriptions` |
 | Followers | `/twitter/user/followers`, `/twitter/user/followers_ids`, `/twitter/user/followings` |
 | Lists and Spaces | `/twitter/list/tweets`, `/twitter/list/tweets_timeline`, `/twitter/list/members`, `/twitter/spaces/detail` |
+| Live alerts | `/oapi/tweet_filter/add_rule`, `get_rules`, `update_rule`, `delete_rule`, `/oapi/x_user_stream/add_user_to_monitor_tweet`, `get_user_to_monitor_tweet`, `remove_user_to_monitor_tweet` |
+| WebSocket | `wss://ws.twitterapi.io/twitter/tweet/websocket` |
 | Balance | `/oapi/my/info` |
 
-| Does not work (18) | What to use |
+| Does not work (11) | What to use |
 | --- | --- |
 | Writing: `list/add_member`, `list/remove_member` | X's own API. Weir only reads |
 | `trends`, `community/*`, `list/followers` | No replacement on Weir |
 | `user/verifiedFollowers`, `user/check_follow_relationship` | Read `followers` or `followings` and filter |
-| `/oapi/x_user_stream/*` (posts of chosen accounts, live) | [Weir Pro](https://weirapp.io/twitter-alerts): up to 50 accounts, sent to a webhook, Slack or Discord within seconds |
-| `/oapi/tweet_filter/*` (keywords, live) | [Saved searches](https://docs.weirapp.io/monitors) that run every 15 minutes |
 
 An unsupported path answers HTTP 501 with a pointer instead of failing in silence. Every endpoint has its own page
 with the old call, the new call and the cost: [weirapp.io/migrate/twitterapi-io](https://weirapp.io/migrate/twitterapi-io).
@@ -64,6 +64,25 @@ with the old call, the new call and the cost: [weirapp.io/migrate/twitterapi-io]
   into the header `X-API-Key`. Everything after `/twitter/` stays.
 - **A package that fixes the address in its code:** look for a `base_url` or `baseUrl` option. If there is none,
   replace the address in your copy.
+
+## Filter rules, webhooks and the WebSocket
+
+They keep their format too. Change the address and the key, and add your rules once more:
+
+```diff
+- wss://ws.twitterapi.io/twitter/tweet/websocket
++ wss://api.weirapp.io/compat/twitterapi-io/twitter/tweet/websocket
+```
+
+- **Speed:** a rule about accounts (`from:NASA OR from:SpaceX`) is live with [Weir Pro](https://weirapp.io/twitter-alerts),
+  $29 a month for up to 50 accounts: each new post in about 5 seconds. A rule with keywords is a search that runs every
+  15 minutes at the fastest, whatever `interval_seconds` says.
+- **Webhook receivers:** make the webhook at [weirapp.io/dashboard/webhooks](https://weirapp.io/dashboard/webhooks) with the
+  message format TwitterAPI.io. The message is the same. `X-API-Key` holds a value that you choose there, never an API key:
+  let your receiver compare it with that value.
+- **WebSocket client:** [`examples/websocket_client.py`](examples/websocket_client.py).
+
+The steps with code: [weirapp.io/blog/twitterapi-io-webhook-websocket](https://weirapp.io/blog/twitterapi-io-webhook-websocket).
 
 ## If a coding agent does the work
 

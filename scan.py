@@ -12,6 +12,8 @@ import sys
 
 OLD = "https://api.twitterapi.io"
 NEW = "https://api.weirapp.io/compat/twitterapi-io"
+OLD_STREAM = "wss://ws.twitterapi.io"
+NEW_STREAM = "wss://api.weirapp.io/compat/twitterapi-io"
 
 WORKS = """
 /twitter/tweet/advanced_search /twitter/tweets /twitter/article /twitter/tweet/replies
@@ -20,6 +22,10 @@ WORKS = """
 /twitter/user/last_tweets /twitter/user/tweet_timeline /twitter/user/mentions /twitter/user/subscriptions
 /twitter/user/followers /twitter/user/followers_ids /twitter/user/followings /twitter/list/tweets
 /twitter/list/tweets_timeline /twitter/list/members /twitter/spaces/detail /oapi/my/info
+/oapi/tweet_filter/add_rule /oapi/tweet_filter/get_rules /oapi/tweet_filter/update_rule
+/oapi/tweet_filter/delete_rule /oapi/x_user_stream/add_user_to_monitor_tweet
+/oapi/x_user_stream/get_user_to_monitor_tweet /oapi/x_user_stream/remove_user_to_monitor_tweet
+/twitter/tweet/websocket
 """.split()
 
 INSTEAD = {
@@ -30,8 +36,6 @@ INSTEAD = {
     "/twitter/list/remove_member": "no replacement: Weir only reads",
     "/twitter/trends": "no replacement",
     "/twitter/community/": "no replacement",
-    "/oapi/tweet_filter/": "a saved search that runs every 15 minutes: https://docs.weirapp.io/monitors",
-    "/oapi/x_user_stream/": "live alerts for up to 50 accounts with Weir Pro: https://weirapp.io/twitter-alerts",
 }
 
 SKIP = {".git", "node_modules", ".venv", "venv", "dist", "build", ".next", "__pycache__", "target"}
@@ -92,6 +96,8 @@ def main(top):
     print("\n".join(lines) or "  No endpoint path found next to it.")
     print(f"\n{good} call(s) keep working, {other} need another way.")
     print(f"Change the base address:\n  {OLD}\n  {NEW}\nand put a Weir key where the TwitterAPI.io key was (header X-API-Key).")
+    if any("/twitter/tweet/websocket" in line for line in lines):
+        print(f"The WebSocket:\n  {OLD_STREAM}\n  {NEW_STREAM}")
     return 1 if other else 0
 
 
