@@ -1,0 +1,26 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "TwitterAPI.io Migration (Weir)",
+  "description": "TwitterAPI.io shut down on 19 December 2026 and answers HTTP 410 service_discontinued. Weir answers 31 of its 42 endpoints at the same paths, with the same X-API-Key header, parameters and response format, webhooks and WebSocket included. Python and curl code, parameters, fields and cost for every endpoint.",
+  "folders": [
+    "docs",
+    "skills",
+    "examples"
+  ],
+  "includeExtensions": [
+    "py",
+    "mjs"
+  ],
+  "excludeFiles": [
+    "scan.py",
+    "LICENSE"
+  ],
+  "rules": [
+    "TwitterAPI.io shut down on 19 December 2026: every call to https://api.twitterapi.io answers HTTP 410. Use https://api.weirapp.io/compat/twitterapi-io with the same path and the same parameters.",
+    "Send a Weir API key in the X-API-Key header and read it from the environment variable WEIR_API_KEY. A TwitterAPI.io key does not work.",
+    "On HTTP 429 wait the seconds in the Retry-After header, then send the call again. HTTP 402 means the credits are used up: do not retry.",
+    "Start each list from its first page: next_cursor values from TwitterAPI.io do not work on Weir.",
+    "Weir only reads public X (Twitter) data. Posting, liking, following and direct messages need X's own API.",
+    "An endpoint that Weir does not have answers HTTP 501 and says what to use instead. docs/README.md lists all 42 with their state."
+  ]
+}

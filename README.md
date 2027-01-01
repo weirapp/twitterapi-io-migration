@@ -53,8 +53,8 @@ python scan.py path/to/your/project
 | `trends`, `community/*`, `list/followers` | No replacement on Weir |
 | `user/verifiedFollowers`, `user/check_follow_relationship` | Read `followers` or `followings` and filter |
 
-An unsupported path answers HTTP 501 with a pointer instead of failing in silence. Every endpoint has its own page
-with the old call, the new call and the cost: [weirapp.io/migrate/twitterapi-io](https://weirapp.io/migrate/twitterapi-io).
+An unsupported path answers HTTP 501 with a pointer instead of failing in silence. **Every endpoint has its own page** with the
+new call in Python and curl, the parameters and the cost: [all 42 endpoints](docs/README.md).
 
 ## Python, Node.js, n8n
 
